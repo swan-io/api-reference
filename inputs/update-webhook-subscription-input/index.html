@@ -10,7 +10,7 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="Swan Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9fbbefc8.css">
-<script src="/assets/js/runtime~main.71d181d3.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.986c10cb.js" defer="defer"></script>
 <script src="/assets/js/main.a6dcb99c.js" defer="defer"></script>
 </head>
 <body>
@@ -36,8 +36,9 @@
 <p>The endpoint URL events will be sent to
 (max 255 characters)</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updatewebhooksubscriptioninputsecretstring-"><a href="#" class=""><code style="font-weight:normal">UpdateWebhookSubscriptionInput.<b>secret</b></code></a><span style="font-weight:normal;font-size:.5em;color:var(--ifm-color-secondary-darkest)"> ● </span><a class="" href="/scalars/string"><code>String</code></a> <span class="badge badge--secondary">scalar</span><a href="#updatewebhooksubscriptioninputsecretstring-" class="hash-link" aria-label="Direct link to updatewebhooksubscriptioninputsecretstring-" title="Direct link to updatewebhooksubscriptioninputsecretstring-" translate="no">​</a></h4>
-<p>The optional secret to secure incoming webhook calls. We recommend a UUID-4 to be future proof.
-(max 36 characters)</p>
+<p>The optional secret to secure incoming webhook calls. It must be a UUID: we recommend a random UUID v4.
+An empty string is rejected.
+Leave it out to keep the current secret, or set it to null to remove it.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updatewebhooksubscriptioninputeventtypesid--"><a href="#" class=""><code style="font-weight:normal">UpdateWebhookSubscriptionInput.<b>eventTypes</b></code></a><span style="font-weight:normal;font-size:.5em;color:var(--ifm-color-secondary-darkest)"> ● </span><a class="" href="/scalars/id"><code>[ID!]!</code></a> <span class="badge badge--secondary">non-null</span> <span class="badge badge--secondary">scalar</span><a href="#updatewebhooksubscriptioninputeventtypesid--" class="hash-link" aria-label="Direct link to updatewebhooksubscriptioninputeventtypesid--" title="Direct link to updatewebhooksubscriptioninputeventtypesid--" translate="no">​</a></h4>
 <p>The types of subscribed events
 A subset of unique IDs from <code>webhookEventTypes</code></p>
