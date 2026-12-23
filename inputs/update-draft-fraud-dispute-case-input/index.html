@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="Swan Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9fbbefc8.css">
-<script src="/assets/js/runtime~main.2223b0e8.js" defer="defer"></script>
-<script src="/assets/js/main.e22885f8.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.34fe5584.js" defer="defer"></script>
+<script src="/assets/js/main.a6dcb99c.js" defer="defer"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NWPK43X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -34,7 +34,7 @@ Omitting an input leaves the stored value unchanged. Null clears it, except for 
 <p>Replaces the case&#x27;s transactions. They must all belong to the same account, and card transactions to the same cardholder.
 <code>fraudCardDetails</code> or <code>fraudTransferDetails</code> sent in the same call must match these transactions, otherwise <code>DisputeCaseDetailsNotApplicableRejection</code>.
 Stored <code>fraudCardDetails</code> are removed if no card transaction remains, and <code>fraudTransferDetails</code> if no transfer remains.
-A stored <code>victimAccountMembershipId</code> is removed if the case is now on another account, or now includes card transactions whose cardholder is someone else.
+A stored <code>victimAccountMembershipId</code> is removed if the case is now on another account or has no card transactions anymore, unless <code>victimAccountMembershipId</code> is sent in the same call.
 Must be non-empty and contain no duplicates, otherwise BAD_USER_INPUT.
 Max: 100 transactions.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updatedraftfrauddisputecaseinputfrauddetailsfrauddetailsinput-"><a href="#" class=""><code style="font-weight:normal">UpdateDraftFraudDisputeCaseInput.<b>fraudDetails</b></code></a><span style="font-weight:normal;font-size:.5em;color:var(--ifm-color-secondary-darkest)"> ● </span><a class="" href="/inputs/fraud-details-input"><code>FraudDetailsInput</code></a> <span class="badge badge--secondary">input</span><a href="#updatedraftfrauddisputecaseinputfrauddetailsfrauddetailsinput-" class="hash-link" aria-label="Direct link to updatedraftfrauddisputecaseinputfrauddetailsfrauddetailsinput-" title="Direct link to updatedraftfrauddisputecaseinputfrauddetailsfrauddetailsinput-" translate="no">​</a></h4>
@@ -45,7 +45,8 @@ Max: 100 transactions.</p>
 <p>Replaces the transfer-specific details</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updatedraftfrauddisputecaseinputvictimaccountmembershipidid-"><a href="#" class=""><code style="font-weight:normal">UpdateDraftFraudDisputeCaseInput.<b>victimAccountMembershipId</b></code></a><span style="font-weight:normal;font-size:.5em;color:var(--ifm-color-secondary-darkest)"> ● </span><a class="" href="/scalars/id"><code>ID</code></a> <span class="badge badge--secondary">scalar</span><a href="#updatedraftfrauddisputecaseinputvictimaccountmembershipidid-" class="hash-link" aria-label="Direct link to updatedraftfrauddisputecaseinputvictimaccountmembershipidid-" title="Direct link to updatedraftfrauddisputecaseinputvictimaccountmembershipidid-" translate="no">​</a></h4>
 <p>Replaces the account membership of the fraud victim, on the case&#x27;s account.
-Required before submission on a transfer-only case. On a case with card transactions, the victim is the cardholder: only the cardholder&#x27;s account membership is accepted, otherwise <code>DisputeCaseDetailsNotApplicableRejection</code>.
+Required before submission on a transfer-only case. On a case with card transactions, the victim is the cardholder and is stored without being sent: only the cardholder&#x27;s account membership is accepted, otherwise <code>DisputeCaseDetailsNotApplicableRejection</code>.
+Null clears the value on a transfer-only case, and keeps the cardholder on a case with card transactions.
 With a User access token, must be the caller&#x27;s own account membership, unless the caller has <code>canManageAccountMembership</code>, otherwise <code>AccountMembershipNotFoundRejection</code>.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="updatedraftfrauddisputecaseinputexternalreferencestring-"><a href="#" class=""><code style="font-weight:normal">UpdateDraftFraudDisputeCaseInput.<b>externalReference</b></code></a><span style="font-weight:normal;font-size:.5em;color:var(--ifm-color-secondary-darkest)"> ● </span><a class="" href="/scalars/string"><code>String</code></a> <span class="badge badge--secondary">scalar</span><a href="#updatedraftfrauddisputecaseinputexternalreferencestring-" class="hash-link" aria-label="Direct link to updatedraftfrauddisputecaseinputexternalreferencestring-" title="Direct link to updatedraftfrauddisputecaseinputexternalreferencestring-" translate="no">​</a></h4>
 <p>Replaces your own reference for this report.
